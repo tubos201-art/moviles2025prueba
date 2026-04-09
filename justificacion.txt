@@ -1,0 +1,19 @@
+JUSTIFICACIÓN (Normalización del teléfono)
+• Dónde realizó los cambios 
+los cambios se realizaron en la AddEditFragment 
+String rawPhone = phoneTextInputLayout.getEditText().getText().toString();
+String normalizedPhone = rawPhone.replaceAll("[\\s-]", "");
+
+// Validación: Teléfono exactamente 10 dígitos (solo números por inputType en XML y Regex)
+if (!phone.matches("\\d{10}")) {
+    phoneTextInputLayout.setError(getString(R.string.error_phone));
+    isValid = false;
+} else {
+    phoneTextInputLayout.setError(null);
+}
+• Por qué eligió ese lugar
+Es en donde los datos se cargan y modifican 
+ • Qué problemas encontró 
+Los problemas q no se implementaba el método creado del teléfono
+• Cómo los resolvió
+Mi error al momento de escribir las variables, después de corregir los nombres funciono 

@@ -1,0 +1,27 @@
+ANALISIS
+1. Describa paso a paso qué ocurre en su aplicación cuando el usuario guarda un contacto. (Debe mencionar clases o componentes utilizados) 
+El usuario presiona el boton FloatingActionButton (saveContactFAB) en el AddEditFragment.  
+ Se ejecuta el método saveContact(), que:  
+  Obtiene los valores de los campos (TextInputLayout).  
+  Aplica validaciones (nombre obligatorio, email con formato, telefono normalizado a 10 digitos, ZIP de 5 digitos).  
+   Si hay errores, muestra mensajes con TextInputLayout.setError().  
+  Si es válido crea un objeto ContentValues con los datos.  
+ Dependiendo si es nuevo o no:  
+  Si es un contacto nuevo, se inserta en la base de datos mediante el ContentResolver.insert() usando la URI de DatabaseDescription.Contact`.  
+  Si es edición, se actualiza con ContentResolver.update()  
+Finalmente, se muestra un Snackba confirmando la acción y se notifica al listener (MainActivity)para actualizar la lista.
+
+2. Indique cómo se almacenan los datos del contacto en su aplicación. (Mencione los componentes utilizados) 
+  ContentValues: estructura clave-valor con los datos del contacto.  
+  ContentProvider definido en DatabaseDescription.Contact: expone las URIs para insertar, actualizar y consultar.  
+   ContentResolver: intermediario que ejecuta las operaciones sobre la base de datos.  
+3. Explique cómo se realiza la navegación entre pantallas o fragments en su aplicación. 
+La aplicación usa Fragments para mostrar distintas pantallas:  
+  ContactsFragment lista de contactos.  
+  -DetailFragment detalle de un contacto.  
+  AddEditFragment formulario de edición/agregado.  
+La navegación se realiza mediante el FragmentManager de MainActivity:  
+  Al seleccionar un contacto, se reemplaza el fragmento actual por DetailFragment
+   Al presionar “Agregar” o “Editar” se reemplaza por AddEditFragment.  
+  Se usa la back stack para permitir regresar a la pantalla anterior.
+4. Mencione un problema que podría ocurrir si una operación costosa se ejecuta en la interfaz (UI) y explique por qué.
